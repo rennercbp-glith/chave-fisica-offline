@@ -1,4 +1,4 @@
-# Autenticador Físico Offline por Gatilho Manual (Arquitetura v6)
+# Sem Wi-Fi, sem Bluetooth, sem NFC — 100% offline, de baixo custo e com proteção criptográfica. (Arquitetura v6)
 
 ## 1. Resumo Executivo e Proposta de Valor
 O projeto propõe um **token de autenticação físico, dedicado e 100% offline** (compacto, de bolso ou chaveiro, com visual direto e simplicidade tátil), funcionando como uma **evolução simples e independente dos antigos tokens físicos de banco**.
