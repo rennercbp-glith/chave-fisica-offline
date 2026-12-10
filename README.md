@@ -1,6 +1,6 @@
 # ChainGuard Ledger — Arquitetura de Rastreabilidade Encadeada
 
-> **Camada lógica de integridade transacional baseada em continuidade de estado, descarte efêmero de dados temporários e bloqueio silencioso (`ERRO 702`).**  
+> **Camada lógica de integridade transacional baseada em continuidade de estado, descarte efêmero de dados temporários e bloqueio silencioso (`ERRO`).**  
 > *<sub>Em palavras simples: não basta anotar o que saiu de uma conta e foi para outra — o sistema precisa provar **quem é** e **quem pode** mover aquele passo agora, apagando o rastro temporário em seguida e travando sem dar pista se alguém tentar burlar.</sub>*
 
 ---
@@ -28,8 +28,8 @@ Em vez de exigir a troca do sistema central ou criar novas chaves do zero, esta 
    Os dados temporários gerados para validar uma etapa são descartados imediatamente após a confirmação, reduzindo a superfície de exposição.  
    *<sub>Traduzindo: o dado daquela validação nasce, cumpre o papel e some — não fica dando sopa depois que o ciclo fecha.</sub>*
 
-3. **Bloqueio Silencioso (`ERRO 702`)**  
-   Qualquer tentativa de adulteração, repetição ou quebra de sequência interrompe o fluxo com uma resposta genérica (`ERRO 702`), sem fornecer pistas ao atacante, enquanto o motivo real fica restrito à auditoria interna.  
+3. **Bloqueio Silencioso (`ERRO`)**  
+   Qualquer tentativa de adulteração, repetição ou quebra de sequência interrompe o fluxo com uma resposta genérica (`ERRO`), sem fornecer pistas ao atacante, enquanto o motivo real fica restrito à auditoria interna.  
    *<sub>Traduzindo: bateu errado ou tentou repetir, caiu no bloqueio seco — sem dar dica do que falhou, enquanto o registro interno guarda a verdade.</sub>*
 
 4. **Recuperação sem Perda de Histórico**  
@@ -49,7 +49,7 @@ Este repositório inclui um protótipo interativo (`index.html`) que permite tes
    * Crie uma nova operação no livro-caixa;
    * Gere o desafio de validação da etapa;
    * Confirme a operação e observe o encadeamento do novo registro e a limpeza automática do estado temporário (`[APAGADO / VAZIO — CICLO CONCLUÍDO]`).
-3. **Simular tentativas de fraude (`ERRO 702`):**
+3. **Simular tentativas de fraude (`ERRO`):**
    * Utilize os controles de simulação de ataque (*Replay Attack* ou *Adulteração de Elo*);
    * Observe o bloqueio imediato da operação sem alteração de saldo e sem exposição técnica na resposta externa.
 4. **Testar recuperação de acesso:**
